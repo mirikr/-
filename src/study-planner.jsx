@@ -5244,11 +5244,11 @@ export default function StudyPlanner() {
                     borderColor: backgroundOn ? "var(--accent)" : "var(--line)",
                   }}
                 >
-                  Живой фон
+                  Подсветка фона
                 </button>
                 <span style={styles.mutedSmall}>
                   {backgroundOn
-                    ? "Кривые возможностей дышат за интерфейсом; на компьютере ведутся за курсором"
+                    ? "Мягкий свет в верхней части экрана"
                     : "Фон ровный, без анимации"}
                 </span>
               </div>
@@ -5258,8 +5258,7 @@ export default function StudyPlanner() {
               <section className="ap-card" style={styles.card}>
                 <div style={styles.cardTitle}>Тест</div>
                 <div style={styles.cardNote}>
-                  Созвездия на фоне выпадают сами и редко — примерно раз в сотню проверок. Здесь их можно позвать
-                  руками. Этого раздела нет в том, что залито на сайт.
+                  Выберите созвездие для предпросмотра. Этого раздела нет в том, что залито на сайт.
                 </div>
                 <div style={styles.eggRow}>
                   {EASTER_EGGS.map((egg) => (
@@ -5273,7 +5272,7 @@ export default function StudyPlanner() {
                     </button>
                   ))}
                 </div>
-                {!backgroundOn && <div style={styles.mutedSmall}>Сначала включите живой фон выше.</div>}
+                {!backgroundOn && <div style={styles.mutedSmall}>Сначала включите подсветку фона выше.</div>}
               </section>
             )}
 
