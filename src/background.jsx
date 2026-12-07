@@ -48,6 +48,24 @@ function readColor(name, fallback) {
 }
 
 export default function Background({ theme, enabled = true, showcase = null }) {
+  const [preview, setPreview] = React.useState(null);
+  useEffect(() => {
+    if (!showcase) return;
+    setPreview(showcase);
+    const timer = window.setTimeout(() => setPreview(null), EGG_LIFE);
+    return () => window.clearTimeout(timer);
+  }, [showcase]);
+
+  if (!enabled) return null;
+  return (
+    <>
+      <div aria-hidden="true" style={styles.glow} />
+      {preview && <ConstellationPreview theme={theme} showcase={preview} />}
+    </>
+  );
+}
+
+function ConstellationPreview({ theme, showcase }) {
   const canvasRef = useRef(null);
   // Ссылка, а не состояние: вызов пасхалки не должен перезапускать анимацию.
   const showcaseRef = useRef(null);
@@ -55,7 +73,7 @@ export default function Background({ theme, enabled = true, showcase = null }) {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || !enabled) return;
+    if (!canvas) return;
     const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const ctx = canvas.getContext("2d");
@@ -371,13 +389,20 @@ export default function Background({ theme, enabled = true, showcase = null }) {
       window.removeEventListener("pointercancel", onUp);
       document.removeEventListener("pointerleave", onLeave);
     };
-  }, [enabled, theme]);
+  }, [theme]);
 
-  if (!enabled) return null;
   return <canvas ref={canvasRef} style={styles.canvas} aria-hidden="true" />;
 }
 
 const styles = {
+  glow: {
+    position: "fixed",
+    inset: 0,
+    zIndex: 0,
+    pointerEvents: "none",
+    background: "radial-gradient(ellipse at 18% 0%, var(--gold), transparent 72%)",
+    opacity: 0.12,
+  },
   // Приглушено: созвездия проходят и по заголовкам экранов, где карточки их не
   // закрывают, и в полную силу спорят с текстом. Фон должен быть фоном.
   canvas: { position: "fixed", inset: 0, zIndex: 0, pointerEvents: "none", opacity: 0.65 },
